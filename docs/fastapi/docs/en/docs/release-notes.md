@@ -7,6 +7,28 @@ hide:
 
 ## Latest Changes
 
+### Translations
+
+* 🌐 Update translations for hi (add-missing). PR [#16839](https://github.com/fastapi/fastapi/pull/16839) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for de (add-missing). PR [#16838](https://github.com/fastapi/fastapi/pull/16838) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for ru (add-missing). PR [#16835](https://github.com/fastapi/fastapi/pull/16835) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for ko (add-missing). PR [#16837](https://github.com/fastapi/fastapi/pull/16837) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for es (add-missing). PR [#16833](https://github.com/fastapi/fastapi/pull/16833) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for zh-hant (add-missing). PR [#16843](https://github.com/fastapi/fastapi/pull/16843) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for fr (add-missing). PR [#16836](https://github.com/fastapi/fastapi/pull/16836) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for ja (add-missing). PR [#16834](https://github.com/fastapi/fastapi/pull/16834) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for zh (add-missing). PR [#16841](https://github.com/fastapi/fastapi/pull/16841) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for uk (add-missing). PR [#16842](https://github.com/fastapi/fastapi/pull/16842) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for tr (add-missing). PR [#16844](https://github.com/fastapi/fastapi/pull/16844) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 🌐 Update translations for pt (add-missing). PR [#16840](https://github.com/fastapi/fastapi/pull/16840) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+
+### Internal
+
+* 🔧 Update sponsors: remove SerpApi. PR [#16856](https://github.com/fastapi/fastapi/pull/16856) by [@tiangolo](https://github.com/tiangolo).
+* 👥 Update FastAPI GitHub topic repositories. PR [#16855](https://github.com/fastapi/fastapi/pull/16855) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* 👥 Update FastAPI People - Sponsors. PR [#16845](https://github.com/fastapi/fastapi/pull/16845) by [@pr-submit[bot]](https://github.com/apps/pr-submit).
+* ⬆️ Bump Sentry SDK to 3.0.0. PR [#16802](https://github.com/fastapi/fastapi/pull/16802) by [@YuriiMotov](https://github.com/YuriiMotov).
+
 ## 0.165.0 (2026-11-18)
 
 ### Features
