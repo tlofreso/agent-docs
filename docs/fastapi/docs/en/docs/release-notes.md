@@ -7,6 +7,12 @@ hide:
 
 ## Latest Changes
 
+## 0.166.0 (2026-12-09)
+
+### Features
+
+* ✨ Add lifespan dependencies. PR [#16891](https://github.com/fastapi/fastapi/pull/16891) by [@tiangolo](https://github.com/tiangolo).
+
 ## 0.165.2 (2026-12-05)
 
 ### Fixes
