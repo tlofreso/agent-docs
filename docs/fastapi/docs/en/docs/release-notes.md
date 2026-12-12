@@ -7,6 +7,18 @@ hide:
 
 ## Latest Changes
 
+## 0.168.0 (2026-12-11)
+
+### Features
+
+* ✨ Support `@contextmanager` and `@asynccontextmanager` dependencies. PR [#16904](https://github.com/fastapi/fastapi/pull/16904) by [@tiangolo](https://github.com/tiangolo).
+
+## 0.167.0 (2026-12-10)
+
+### Features
+
+* ✨ Support `Annotated` dependencies in `dependencies=` lists. PR [#16900](https://github.com/fastapi/fastapi/pull/16900) by [@tiangolo](https://github.com/tiangolo).
+
 ### Docs
 
 * 📝 Show how to share an HTTP client with lifespan dependencies. PR [#16894](https://github.com/fastapi/fastapi/pull/16894) by [@tiangolo](https://github.com/tiangolo).
