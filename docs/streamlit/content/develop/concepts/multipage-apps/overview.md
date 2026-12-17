@@ -33,7 +33,7 @@ your_working_directory/
 └── your_homepage.py
 ```
 
-Streamlit determines the page order in navigation from the filenames. You can use numerical prefixes in the filenames to adjust page order. For more information, see [How pages are sorted in the sidebar](/develop/concepts/multipage-apps/pages-directory#how-pages-are-sorted-in-the-sidebar). If you want to customize your navigation menu with this option, you can deactivate the default navigation through [configuration](/develop/api-reference/configuration/config.toml) (`client.showSidebarNavigation = false`). Then, you can use `st.page_link` to manually contruct a custom navigation menu. With `st.page_link`, you can change the page label and icon in your navigation menu, but you can't change the URLs of your pages.
+Streamlit determines the page order in navigation from the filenames. You can use numerical prefixes in the filenames to adjust page order. For more information, see [How pages are sorted in the sidebar](/develop/concepts/multipage-apps/pages-directory#how-pages-are-sorted-in-the-sidebar). If you want to customize your navigation menu with this option, you can deactivate the default navigation through [configuration](/develop/api-reference/configuration/config.toml) (`client.showSidebarNavigation = false`). Then, you can use `st.page_link` to manually construct a custom navigation menu. With `st.page_link`, you can change the page label and icon in your navigation menu, but you can't change the URLs of your pages.
 
 ## Page terminology
 
@@ -104,7 +104,7 @@ For each filename in the list above, the URL pathname would be "Awesome_page" re
 
 The primary way users navigate between pages is through the navigation widget. Both methods for defining multipage apps include a default navigation menu that appears in the sidebar. When a user clicks this navigation widget, the app reruns and loads the selected page. Optionally, you can hide the default navigation UI with `st.navigation(..., position="hidden")` and build your own with [`st.page_link`](/develop/api-reference/widgets/st.page_link). For an example of navigation that changes with the user, see [Create a dynamic navigation menu](/develop/tutorials/multipage/dynamic-navigation).
 
-If you need to programmatically switch pages, use [`st.switch_page`](/develop/api-reference/navigation/st.switch_page).
+If you need to programmatically switch pages, use [`st.switch_page`](/develop/api-reference/navigation/st.switch_page). If you only need a link to another page, use [`st.page_link`](/develop/api-reference/widgets/st.page_link) instead. To switch pages when a user clicks a button, call `st.switch_page` from the button's `on_click` callback so that Streamlit goes straight to the new page. For more information, see [Switching pages from code](/develop/concepts/multipage-apps/page-and-navigation#switching-pages-from-code).
 
 Users can also navigate between pages using URLs as noted above. Each page must have a unique URL pathname. If multiple pages have the same URL pathname, Streamlit raises a `StreamlitAPIException`. Users can view a specific page by visiting the page's URL.
 
@@ -112,8 +112,4 @@ Users can also navigate between pages using URLs as noted above. Each page must 
     Navigating between pages by URL creates a new browser session. In particular, clicking markdown links to other pages resets ``st.session_state``. In order to retain values in ``st.session_state``, handle page switching through Streamlit navigation commands and widgets, like ``st.navigation``, ``st.switch_page``, ``st.page_link``, and the built-in navigation menu.
 </Important>
 
-If a user tries to access a URL for a page that does not exist, they will see a modal like the one below, saying "Page not found."
-
-<div style={{ maxWidth: '75%', margin: 'auto' }}>
-<Image alt="Page not found" src="/images/mpa-page-not-found.png" />
-</div>
+If a user tries to access a URL for a page that does not exist, they will see a "Page not found" modal and be redirected to the app's main page.

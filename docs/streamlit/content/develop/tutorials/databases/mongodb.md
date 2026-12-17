@@ -20,7 +20,7 @@ to [skip to the next step](#add-username-and-password-to-your-local-app-secrets)
 
 </Note>
 
-First, follow the official tutorials to [install MongoDB](https://docs.mongodb.com/guides/server/install/), [set up authentication](https://docs.mongodb.com/guides/server/auth/) (note down the username and password!), and [connect to the MongoDB instance](https://docs.mongodb.com/guides/server/drivers/). Once you are connected, open the `mongo` shell and enter the following two commands to create a collection with some example values:
+First, follow the official tutorials to [install MongoDB](https://www.mongodb.com/docs/manual/installation/), [set up authentication](https://www.mongodb.com/docs/manual/core/authentication/) (note down the username and password!), and [connect to the MongoDB instance](https://www.mongodb.com/docs/drivers/). Once you are connected, open the `mongo` shell and enter the following two commands to create a collection with some example values:
 
 ```sql
 use mydb
@@ -52,8 +52,6 @@ Add this file to `.gitignore` and don't commit it to your GitHub repo!
 ## Copy your app secrets to the cloud
 
 As the `secrets.toml` file above is not committed to GitHub, you need to pass its content to your deployed app (on Streamlit Community Cloud) separately. Go to the [app dashboard](https://share.streamlit.io/) and in the app's dropdown menu, click on **Edit Secrets**. Copy the content of `secrets.toml` into the text area. More information is available at [Secrets management](/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
-
-![Secrets manager screenshot](/images/databases/edit-secrets.png)
 
 ## Add PyMongo to your requirements file
 
@@ -100,6 +98,4 @@ for item in items:
 
 See `st.cache_data` above? Without it, Streamlit would run the query every time the app reruns (e.g. on a widget interaction). With `st.cache_data`, it only runs when the query changes or after 10 minutes (that's what `ttl` is for). Watch out: If your database updates more frequently, you should adapt `ttl` or remove caching so viewers always see the latest data. Learn more in [Caching](/develop/concepts/architecture/caching).
 
-If everything worked out (and you used the example data we created above), your app should look like this:
-
-![Finished app screenshot](/images/databases/streamlit-app.png)
+Running the app displays each row from the table (for example, `Mary has a 🐶`).

@@ -40,12 +40,15 @@ Your local Streamlit app will read secrets from a file `.streamlit/secrets.toml`
 
 [connections.postgresql]
 dialect = "postgresql"
+driver = "psycopg2"
 host = "localhost"
 port = "5432"
 database = "xxx"
 username = "xxx"
 password = "xxx"
 ```
+
+The `driver` setting tells SQLAlchemy to use `psycopg2` from your requirements. Without it, SQLAlchemy 2.1 and later default to `psycopg` (version 3).
 
 <Important>
 
@@ -58,8 +61,6 @@ Add this file to `.gitignore` and don't commit it to your GitHub repo!
 ## Copy your app secrets to the cloud
 
 As the `secrets.toml` file above is not committed to GitHub, you need to pass its content to your deployed app (on Streamlit Community Cloud) separately. Go to the [app dashboard](https://share.streamlit.io/) and in the app's dropdown menu, click on **Edit Secrets**. Copy the content of `secrets.toml` into the text area. More information is available at [Secrets management](/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
-
-![Secrets manager screenshot](/images/databases/edit-secrets.png)
 
 ## Add dependencies to your requirements file
 
@@ -93,6 +94,4 @@ for row in df.itertuples():
 
 See `st.connection` above? This handles secrets retrieval, setup, query caching and retries. By default, `query()` results are cached without expiring. In this case, we set `ttl="10m"` to ensure the query result is cached for no longer than 10 minutes. You can also set `ttl=0` to disable caching. Learn more in [Caching](/develop/concepts/architecture/caching).
 
-If everything worked out (and you used the example table we created above), your app should look like this:
-
-![Finished app screenshot](/images/databases/streamlit-app.png)
+Running the app displays each row from the table (for example, `Mary has a 🐶`).

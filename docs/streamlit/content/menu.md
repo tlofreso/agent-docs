@@ -61,8 +61,12 @@ site_menu:
     url: /develop/concepts/architecture/forms
   - category: Develop / Concepts / Architecture and execution / Fragments
     url: /develop/concepts/architecture/fragments
+  - category: Develop / Concepts / Architecture and execution / Controlling reruns
+    url: /develop/concepts/architecture/controlling-reruns
   - category: Develop / Concepts / Architecture and execution/ Widget behavior
     url: /develop/concepts/architecture/widget-behavior
+  - category: Develop / Concepts / Architecture and execution / ASGI and FastAPI integration
+    url: /develop/concepts/architecture/asgi-and-fastapi
   - category: Develop / Concepts / Build with AI agents
     url: /develop/concepts/ai-agents
   - category: Develop / Concepts / Build with AI agents / Build with coding agents
@@ -83,6 +87,10 @@ site_menu:
     url: /develop/concepts/design
   - category: Develop / Concepts / App design / Best practices
     url: /develop/concepts/design/best-practices
+  - category: Develop / Concepts / App design / Project setup
+    url: /develop/concepts/design/project-setup
+  - category: Develop / Concepts / App design / Accessibility
+    url: /develop/concepts/design/accessibility
   - category: Develop / Concepts / App design / Using layouts and containers
     url: /develop/concepts/design/layouts-and-containers
   - category: Develop / Concepts / App design / Build advanced dashboards
@@ -524,14 +532,6 @@ site_menu:
     url: /develop/api-reference/caching-and-state/st.cache_data
   - category: Develop / API reference / Caching and state / st.cache_resource
     url: /develop/api-reference/caching-and-state/st.cache_resource
-  - category: Develop / API reference / Caching and state / st.experimental_memo
-    url: /develop/api-reference/caching-and-state/st.experimental_memo
-    isDeprecated: true
-    visible: false
-  - category: Develop / API reference / Caching and state / st.experimental_singleton
-    url: /develop/api-reference/caching-and-state/st.experimental_singleton
-    isDeprecated: true
-    visible: false
   - category: Develop / API reference / Caching and state / st.session_state
     url: /develop/api-reference/caching-and-state/st.session_state
   - category: Develop / API reference / Caching and state / BROWSER
@@ -659,8 +659,14 @@ site_menu:
     url: /develop/tutorials/chat-and-llm-apps/chat-response-feedback
   - category: Develop / Tutorials / Chat and LLM apps / Validate and edit chat responses
     url: /develop/tutorials/chat-and-llm-apps/validate-and-edit-chat-responses
+  - category: Develop / Tutorials / Chat and LLM apps / Add an AI analyst to a KPI dashboard
+    url: /develop/tutorials/chat-and-llm-apps/ai-analyst-dashboard-panel
+  - category: Develop / Tutorials / Chat and LLM apps / Stream an answer with source citations
+    url: /develop/tutorials/chat-and-llm-apps/stream-cited-answers
   - category: Develop / Tutorials / Configuration and theming
     url: /develop/tutorials/configuration-and-theming
+  - category: Develop / Tutorials / Configuration and theming / Share one brand theme across multiple apps
+    url: /develop/tutorials/configuration-and-theming/shared-org-theme
   - category: Develop / Tutorials / Configuration and theming / Use external font files
     url: /develop/tutorials/configuration-and-theming/external-fonts
   - category: Develop / Tutorials / Configuration and theming / Use external font files (streamlit<1.50.0)
@@ -713,6 +719,8 @@ site_menu:
   - category: Develop / Tutorials / Elements
     url: /develop/tutorials/elements
   - category: Develop / Tutorials / Elements / CHARTS
+  - category: Develop / Tutorials / Elements / Build a cross-filtered dashboard with ECharts
+    url: /develop/tutorials/elements/cross-filtered-echarts-dashboard
   - category: Develop / Tutorials / Elements / Annotate an Altair chart
     url: /develop/tutorials/elements/annotate-an-altair-chart
   - category: Develop / Tutorials / Elements / DATAFRAMES
@@ -721,8 +729,18 @@ site_menu:
   - category: Develop / Tutorials / Elements / Get dataframe row-selections (streamlit<1.35.0)
     url: /develop/tutorials/elements/dataframe-row-selections-old
     visible: false
+  - category: Develop / Tutorials / Elements / Build an approval and bulk-review queue
+    url: /develop/tutorials/elements/dataframe-approval-queue
+  - category: Develop / Tutorials / Elements / Browse and filter large tables without freezing
+    url: /develop/tutorials/elements/large-tables-lazy-and-pagination
+  - category: Develop / Tutorials / Elements / Build interactive pivot tables with streamlit-pivot
+    url: /develop/tutorials/elements/interactive-pivot-tables
   - category: Develop / Tutorials / Execution flow
     url: /develop/tutorials/execution-flow
+  - category: Develop / Tutorials / Execution flow / Handle slow calculations in interactive apps
+    url: /develop/tutorials/execution-flow/slow-calculations-and-buffered-inputs
+  - category: Develop / Tutorials / Execution flow / Stream real-time logs with Socket.IO
+    url: /develop/tutorials/execution-flow/stream-logs-with-socketio
   - category: Develop / Tutorials / Execution flow / FRAGMENTS
   - category: Develop / Tutorials / Execution flow / Rerun your app from a fragment
     url: /develop/tutorials/execution-flow/trigger-a-full-script-rerun-from-a-fragment
@@ -730,6 +748,8 @@ site_menu:
     url: /develop/tutorials/execution-flow/create-a-multiple-container-fragment
   - category: Develop / Tutorials / Execution flow / Start and stop a streaming fragment
     url: /develop/tutorials/execution-flow/start-and-stop-fragment-auto-reruns
+  - category: Develop / Tutorials / Execution flow / Speed up your app with parallel fragments
+    url: /develop/tutorials/execution-flow/run-fragments-in-parallel
   - category: Develop / Tutorials / Build custom components
     url: /develop/tutorials/custom-components
   - category: Develop / Tutorials / Build custom components / Create a component with Pure TypeScript
@@ -777,6 +797,8 @@ site_menu:
     url: /deploy/concepts/dependencies
   - category: Deploy / Concepts / Secrets
     url: /deploy/concepts/secrets
+  - category: Deploy / Concepts / Scaling and production deployment
+    url: /deploy/concepts/production-scaling
   - category: Deploy / Streamlit Community Cloud
     url: /deploy/streamlit-community-cloud
   - category: Deploy / Streamlit Community Cloud / Get started
@@ -910,6 +932,27 @@ site_menu:
   - category: Knowledge base / FAQ / What is serializable session state?
     url: /knowledge-base/using-streamlit/serializable-session-state
     visible: false
+  - category: Knowledge base / FAQ / How many concurrent users can a Streamlit app handle in production?
+    url: /knowledge-base/using-streamlit/concurrent-users-production-scale
+    visible: false
+  - category: Knowledge base / FAQ / Does Streamlit always rerun the entire script from top to bottom?
+    url: /knowledge-base/using-streamlit/avoid-full-script-reruns
+    visible: false
+  - category: Knowledge base / FAQ / How do I display millions of rows in st.dataframe without freezing the browser?
+    url: /knowledge-base/using-streamlit/large-dataframes-without-freezing
+    visible: false
+  - category: Knowledge base / FAQ / How do I build cross-filtering dashboards in Streamlit?
+    url: /knowledge-base/using-streamlit/cross-filtering-dashboards
+    visible: false
+  - category: Knowledge base / FAQ / Is Streamlit WCAG 2.2 AA accessible?
+    url: /knowledge-base/using-streamlit/accessibility-wcag-compliance
+    visible: false
+  - category: Knowledge base / FAQ / Can I build CRUD apps, approval queues, and database writeback in Streamlit?
+    url: /knowledge-base/using-streamlit/crud-approvals-and-writeback
+    visible: false
+  - category: Knowledge base / FAQ / How do I build interactive pivot tables and grouped tables in Streamlit?
+    url: /knowledge-base/using-streamlit/interactive-pivot-tables
+    visible: false
   - category: Knowledge base / Installing dependencies
     url: /knowledge-base/dependencies
   - category: Knowledge base / Installing dependencies / How to install a package not on PyPI or Conda but available on GitHub
@@ -946,12 +989,6 @@ site_menu:
     visible: false
   - category: Knowledge base / Deployment issues / Argh. This app has gone over its resource limits
     url: /knowledge-base/deploy/resource-limits
-    visible: false
-  - category: Knowledge base / Deployment issues / How do I share apps with viewers outside my organization?
-    url: /knowledge-base/deploy/share-apps-with-viewers-outside-organization
-    visible: false
-  - category: Knowledge base / Deployment issues / Upgrade the Streamlit version of your app on Streamlit Community Cloud
-    url: /knowledge-base/deploy/upgrade-streamlit-version-on-streamlit-cloud
     visible: false
   - category: Knowledge base / Deployment issues / Huh. This is isn't supposed to happen message after trying to log in
     url: /knowledge-base/deploy/huh-this-isnt-supposed-to-happen-message-after-trying-to-log-in

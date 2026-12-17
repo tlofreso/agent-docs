@@ -37,7 +37,7 @@ Every Streamlit app has a few widgets in the top right to help you as you develo
 
 <h5>Caching</h5>
 
-Make your app performant by caching results to avoid unecessary recomputation with each rerun.
+Make your app performant by caching results to avoid unnecessary recomputation with each rerun.
 
 </RefCard>
 
@@ -65,11 +65,27 @@ Restrict the scope of reruns to defined blocks of code with fragments.
 
 </RefCard>
 
+<RefCard href="/develop/concepts/architecture/controlling-reruns">
+
+<h5>Controlling reruns</h5>
+
+See how Streamlit optimizes reruns automatically and how to scope, batch, or skip reruns with caching, fragments, callbacks, and forms.
+
+</RefCard>
+
 <RefCard href="/develop/concepts/architecture/widget-behavior">
 
 <h5>Widget behavior</h5>
 
 Understand how widgets work in detail.
+
+</RefCard>
+
+<RefCard href="/develop/concepts/architecture/asgi-and-fastapi">
+
+<h5>ASGI and FastAPI integration</h5>
+
+Mount Streamlit inside an existing FastAPI or Starlette app, add custom routes and middleware, and run with Uvicorn via st.App.
 
 </RefCard>
 

@@ -54,15 +54,13 @@ st.write(st.session_state)
 st.session_state
 ```
 
-Streamlit throws a handy exception if an uninitialized variable is accessed:
+Streamlit throws a `KeyError` exception if an uninitialized variable is accessed:
 
 ```python
 st.write(st.session_state['value'])
 
-# Throws an exception!
+# Throws a KeyError: 'st.session_state has no key "value". Did you forget to initialize it?'
 ```
-
-![state-uninitialized-exception](/images/state_uninitialized_exception.png)
 
 ### Delete items
 
@@ -78,6 +76,12 @@ for key in st.session_state.keys():
 ```
 
 Session State can also be cleared by selecting "**Clear cache**" from the app menu, followed by rerunning the app. "**Clear cache**" is a [developer option](/develop/concepts/architecture/app-chrome#developer-options).
+
+<Note>
+
+Deleting a widget's key from `st.session_state` does not reset the frontend widget. To programmatically reset or change a widget's value, assign the desired value to `st.session_state[key]` before calling the widget command (or inside a callback). For details, see [Calling a widget command when the widget already exists](/develop/concepts/architecture/widget-behavior#calling-a-widget-command-when-the-widget-already-exists).
+
+</Note>
 
 ### Session State and Widget State association
 
@@ -103,7 +107,7 @@ Widget keys do more than connect widgets to Session State:
 
 A callback is a python function which gets called when an input widget changes.
 
-**Order of execution**: When updating Session state in response to **events**, a callback function gets executed first, and then the app is executed from top to bottom.
+**Order of execution**: When updating Session state in response to **events**, a callback function gets executed first, and then the app is executed from top to bottom. If the callback calls [`st.rerun("<fragment_key>")`](/develop/concepts/architecture/fragments#target-a-fragment-from-outside-with-a-key), only the named fragment(s) execute instead of a full-script rerun.
 
 Callbacks can be used with widgets using the parameters `on_change` (or `on_click`), `args`, and `kwargs`:
 
@@ -171,7 +175,7 @@ with st.form(key='my_form'):
 
 ### Serializable Session State
 
-Serialization refers to the process of converting an object or data structure into a format that can be persisted and shared, and allowing you to recover the data’s original structure. Python’s built-in [pickle](https://docs.python.org/3/develop/pickle.html) module serializes Python objects to a byte stream ("pickling") and deserializes the stream into an object ("unpickling").
+Serialization refers to the process of converting an object or data structure into a format that can be persisted and shared, and allowing you to recover the data’s original structure. Python’s built-in [pickle](https://docs.python.org/3/library/pickle.html) module serializes Python objects to a byte stream ("pickling") and deserializes the stream into an object ("unpickling").
 
 By default, Streamlit’s [Session State](/develop/concepts/architecture/session-state) allows you to persist any Python object for the duration of the session, irrespective of the object’s pickle-serializability. This property lets you store Python primitives such as integers, floating-point numbers, complex numbers and booleans, dataframes, and even [lambdas](https://docs.python.org/3/reference/expressions.html#lambda) returned by functions. However, some execution environments may require serializing all data in Session State, so it may be useful to detect incompatibility during development, or when the execution environment will stop supporting it in the future.
 
@@ -183,7 +187,7 @@ To that end, Streamlit provides a `runner.enforceSerializableSessionState` [conf
 enforceSerializableSessionState = true
 ```
 
-By "_pickle-serializable_", we mean calling `pickle.dumps(obj)` should not raise a [`PicklingError`](https://docs.python.org/3/develop/pickle.html#pickle.PicklingError) exception. When the config option is enabled, adding unserializable data to session state should result in an exception. E.g.,
+By "_pickle-serializable_", we mean calling `pickle.dumps(obj)` should not raise a [`PicklingError`](https://docs.python.org/3/library/pickle.html#pickle.PicklingError) exception. When the config option is enabled, adding unserializable data to session state should result in an exception. E.g.,
 
 ```python
 import streamlit as st
@@ -191,11 +195,9 @@ import streamlit as st
 def unserializable_data():
 		return lambda x: x
 
-#👇 results in an exception when enforceSerializableSessionState is on
+#👇 results in an UnserializableSessionStateError when enforceSerializableSessionState is on
 st.session_state.unserializable = unserializable_data()
 ```
-
-<Image alt="UnserializableSessionStateError" src="/images/unserializable-session-state-error.png" clean />
 
 <Warning>
 
@@ -217,10 +219,8 @@ When `runner.enforceSerializableSessionState` is set to `true`, Session State im
 
   st.session_state.my_slider = 7
 
-  # Throws an exception!
+  # Throws a StreamlitAPIException!
   ```
-
-  ![state-modified-instantiated-exception](/images/state_modified_instantiated_exception.png)
 
 - Setting the widget state via the Session State API and using the `value` parameter in the widget declaration is not recommended. The first time this happens, Streamlit logs a warning in the terminal where you ran your app. For example:
 
@@ -240,9 +240,7 @@ When `runner.enforceSerializableSessionState` is set to `true`, Session State im
 
   st.button('My button', key='my_button')
 
-  # Throws an exception!
+  # Throws a StreamlitAPIException!
   ```
-
-  ![state-button-exception](/images/state_button_exception.png)
 
 <GitHubIssuesHint label="feature:st.session_state" name="st.session_state" />

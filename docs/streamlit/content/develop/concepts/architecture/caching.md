@@ -7,7 +7,7 @@ keywords: streamlit caching, st.cache_data, st.cache_resource, performance optim
 
 # Caching overview
 
-Streamlit runs your script from top to bottom at every user interaction or code change. This execution model makes development super easy. But it comes with two major challenges:
+By default, Streamlit runs your script from top to bottom on user interactions or code changes. This execution model makes development straightforward, and you can combine caching with [fragments, callbacks, forms, and `on_change="ignore"`](/develop/concepts/architecture/controlling-reruns) to keep complex apps fast. Without caching, full reruns come with two major challenges:
 
 1. Long-running functions run again and again, which slows down your app.
 2. Objects get recreated again and again, which makes it hard to persist them across reruns or sessions.
@@ -320,6 +320,12 @@ You can also set `ttl` values using `timedelta`, e.g., `ttl=datetime.timedelta(h
 
 </Tip>
 
+<Note>
+
+Expired entries are evicted lazily rather than by a background thread. After `ttl` elapses, an expired entry is treated as missing on read, and the cached object is removed from the cache on a subsequent write or cache cleanup check. In addition, Python's memory allocator may retain freed memory in the process heap rather than returning it to the OS immediately. To keep memory usage bounded for large cached results, pair `ttl` with `max_entries`, or (for `st.cache_data`) `max_size` or [`server.maxCacheDataSize`](/develop/api-reference/configuration/config.toml#server).
+
+</Note>
+
 **The `max_entries` parameter**
 
 `max_entries` sets the maximum number of entries in the cache. An upper bound on the number of cache entries is useful for limiting memory (problem 1), especially when caching large objects. The oldest entry will be removed when a new entry is added to a full cache. Here's an example:
@@ -618,7 +624,7 @@ st.text(load_data(dt=now))
 
 Let's now consider a case where we want to override Streamlit's default hashing mechanism for NumPy arrays. While Streamlit natively hashes Pandas and NumPy objects, there may be cases where you want to override Streamlit's default hashing mechanism for these objects.
 
-For example, let's say we create a cache-decorated `show_data` function that accepts a NumPy array and returns it without modification. In the bellow app, `data = df["str"].unique()` (which is a NumPy array) is passed to the `show_data` function.
+For example, let's say we create a cache-decorated `show_data` function that accepts a NumPy array and returns it without modification. In the app below, `data = df["str"].unique()` (which is a NumPy array) is passed to the `show_data` function.
 
 ```python
 import time

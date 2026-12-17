@@ -9,7 +9,7 @@ keywords: session state, statefulness, st.session_state, callbacks, state manage
 
 ## What is State?
 
-We define access to a Streamlit app in a browser tab as a **session**. For each browser tab that connects to the Streamlit server, a new session is created. By default, Streamlit reruns your script from top to bottom every time you interact with your app. Most input widgets accept `on_change="ignore"` to update without triggering a rerun; Python receives the new value on the next rerun. For `st.tabs`, `st.expander`, and `st.popover`, `"ignore"` is the default and [turns off state tracking](/develop/concepts/architecture/widget-behavior#callbacks-let-you-react-to-widget-changes). You can also use [forms](/develop/concepts/architecture/forms) to batch interactions until submission or [fragments](/develop/concepts/architecture/fragments) to rerun only part of your script. Each full-script rerun starts with a blank slate for regular Python variables, but values stored in Session State persist across full-script and fragment reruns.
+We define access to a Streamlit app in a browser tab as a **session**. For each browser tab that connects to the Streamlit server, a new session is created. By default, Streamlit reruns your script from top to bottom every time you interact with your app. Most input widgets accept `on_change="ignore"` to update without triggering a rerun; Python receives the new value on the next rerun. For `st.tabs`, `st.expander`, and `st.popover`, `"ignore"` is the default and [turns off state tracking](/develop/concepts/architecture/widget-behavior#callbacks-let-you-react-to-widget-changes). You can also use [forms](/develop/concepts/architecture/forms) to batch interactions until submission, [fragments](/develop/concepts/architecture/fragments) to rerun only part of your script, or keyed fragment reruns (`st.rerun("key")`) from widget callbacks to target specific sections. See [Controlling reruns](/develop/concepts/architecture/controlling-reruns). Each full-script rerun starts with a blank slate for regular Python variables, but values stored in Session State persist across full-script and fragment reruns.
 
 Session State is scoped to each user session. Streamlit also exposes the ability to manipulate state using Callbacks. Session State persists across pages inside a [multipage app](/develop/concepts/multipage-apps).
 
@@ -93,17 +93,15 @@ st.session_state.key = 'value2'     # Attribute API
 st.session_state['key'] = 'value2'  # Dictionary like API
 ```
 
-Streamlit throws an exception if an uninitialized variable is accessed:
+Streamlit throws a `KeyError` exception if an uninitialized variable is accessed:
 
 ```python
 import streamlit as st
 
 st.write(st.session_state['value'])
 
-# Throws an exception!
+# Throws a KeyError: 'st.session_state has no key "value". Did you forget to initialize it?'
 ```
-
-![state-uninitialized-exception](/images/state_uninitialized_exception.png)
 
 Let's now take a look at a few examples that illustrate how to add Session State to our Counter app.
 
@@ -268,7 +266,7 @@ Streamlit **does not allow** setting widget values via the Session State API for
 - File and media inputs: `st.file_uploader`, `st.camera_input`, and `st.audio_input`.
 - `st.data_editor`.
 - The `key` of `st.form`.
-- Chart selections in `st.altair_chart`, `st.vega_lite_chart`, `st.echarts_chart`, `st.plotly_chart`, and `st.pydeck_chart`.
+- Chart selections in `st.echarts_chart`, `st.altair_chart`, `st.vega_lite_chart`, `st.plotly_chart`, and `st.pydeck_chart`.
 
 </Important>
 
@@ -283,8 +281,6 @@ if 'my_button' not in st.session_state:
 
 st.button('Submit', key='my_button')
 ```
-
-<Image alt="state-button-exception" src="/images/state_button_exception.png" clean />
 
 ### Serializable Session State
 
@@ -308,11 +304,9 @@ import streamlit as st
 def unserializable_data():
 		return lambda x: x
 
-#👇 results in an exception when enforceSerializableSessionState is on
+#👇 results in an UnserializableSessionStateError when enforceSerializableSessionState is on
 st.session_state.unserializable = unserializable_data()
 ```
-
-<Image alt="UnserializableSessionStateError" src="/images/unserializable-session-state-error.png" clean />
 
 <Warning>
 
@@ -325,5 +319,6 @@ When `runner.enforceSerializableSessionState` is set to `true`, Session State im
 Here are some limitations to keep in mind when using Session State:
 
 - Session State exists for as long as the tab is open and connected to the Streamlit server. If the connection drops briefly, the tab reconnects to its existing session, which the server keeps for up to `server.disconnectedSessionTTL` seconds (120 by default). As soon as you close or reload the tab, everything stored in Session State is lost.
-- Session State is not persisted. If the Streamlit server crashes, then everything stored in Session State gets wiped
+- Session State is not persisted. If the Streamlit server crashes, then everything stored in Session State gets wiped.
+- Unlike Session State (which is isolated per user session), module-level variables in imported Python modules persist across reruns for the lifetime of the server process and are shared across all user sessions, because Python caches imported modules rather than re-executing them on every rerun. Use `st.session_state` for per-session state.
 - For caveats and limitations with the Session State API, please see the [API limitations](/develop/api-reference/caching-and-state/st.session_state#caveats-and-limitations).

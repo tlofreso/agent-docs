@@ -244,7 +244,7 @@ If `bind="query-params"` is also set, `bind` takes precedence: the value is stor
 
 When a widget command is called, Streamlit will check if it already has a widget with the same identity. Streamlit will reconnect if it thinks the widget already exists. Otherwise, it will make a new one.
 
-As mentioned earlier, Streamlit determines a widget's identity differently based on if it has a key. The page name also factors into a widget's identity, where widget identites are not preserved between pages. On the other hand, callback functions, callback args and kwargs, label visibility, and disabling a widget never affect a widget's identity.
+As mentioned earlier, Streamlit determines a widget's identity differently based on if it has a key. The page name also factors into a widget's identity, where widget identities are not preserved between pages. On the other hand, callback functions, callback args and kwargs, label visibility, and disabling a widget never affect a widget's identity.
 
 ### Calling a widget command when the widget doesn't already exist
 
@@ -264,9 +264,16 @@ For step 2, prior to v1.46.0, Streamlit would ignore the value in Session State 
 
 When rerunning a script without changing a widget's identity:
 
-1. Streamlit will connect to the existing frontend and backend parts.
-2. If the widget has a key that was deleted from `st.session_state`, then Streamlit will recreate the key using the current frontend value. This is because deleting a key from Session State will not revert the widget to a default value.
-3. The widget command will return the current value of the widget.
+1. Streamlit connects to the existing frontend and backend parts of the widget.
+2. If the widget's key was deleted from `st.session_state` on a previous run (after the widget command executed), Streamlit recreates the key using the current frontend value.
+3. However, if you delete a widget's key from `st.session_state` _before_ calling the widget command in the same script run (or inside a callback), deleting the key removes the widget's stored backend value for that run. The widget command recreates the key with the widget's default value and returns that default value, while the existing frontend widget keeps displaying its previous value until the next interaction or rerun.
+4. Otherwise, the widget command returns the current value of the widget.
+
+<Note>
+
+Deleting a widget's key from `st.session_state` does not reset the frontend widget and can leave the backend and frontend temporarily out of sync. To programmatically reset or update a widget's value, assign the desired value to `st.session_state[key]` before the widget command runs (or inside a callback).
+
+</Note>
 
 ### Widget clean-up process
 

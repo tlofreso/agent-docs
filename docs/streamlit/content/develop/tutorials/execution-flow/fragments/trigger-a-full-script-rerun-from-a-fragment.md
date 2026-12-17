@@ -312,7 +312,7 @@ def show_daily_sales(data):
        )
    ```
 
-   Your random data is for 2023, so set the minimun and maximum dates to match. Use a key for the widget because elements outside the fragment will need this date value. When working with a fragment, it's best to use Session State to pass information in and out of the fragment.
+   Your random data is for 2023, so set the minimum and maximum dates to match. Use a key for the widget because elements outside the fragment will need this date value. When working with a fragment, it's best to use Session State to pass information in and out of the fragment.
 
 1. Initialize `"previous_date"` in Session State to compare each date selection.
 
@@ -535,4 +535,4 @@ Now, you have a functioning app that uses a fragment to prevent unnecessarily re
 
 ## Next steps
 
-Continue beautifying the example. Try using [`st.altair_chart`](/develop/api-reference/charts/st.altair_chart) or [`st.echarts_chart`](/develop/api-reference/charts/st.echarts_chart) to add labels to your charts and adjust their height.
+Continue beautifying the example. Try using [`st.echarts_chart`](/develop/api-reference/charts/st.echarts_chart) or [`st.altair_chart`](/develop/api-reference/charts/st.altair_chart) to add labels to your charts and adjust their height.

@@ -164,7 +164,7 @@ You'll build an interactive time-series chart of the stock prices with a multi-l
    stock_data = get_data()
    ```
 
-   The `@st.cache_data` decorator turns `get_data()` into a cahced function. Streamlit will only download the data once since the data will be saved in a cache. For more information about caching, see [Caching overview](/develop/concepts/architecture/caching).
+   The `@st.cache_data` decorator turns `get_data()` into a cached function. Streamlit will only download the data once since the data will be saved in a cache. For more information about caching, see [Caching overview](/develop/concepts/architecture/caching).
 
 1. Define a mouseover selection event in Altair.
 
@@ -238,7 +238,7 @@ You'll build an interactive time-series chart of the stock prices with a multi-l
 
 ### Build the annotation layer
 
-Now that you have the first chart that shows the data, you can annotate it with text and an emoji. In this section, you'll add some emojis and tooltips to mark specifc points of interest.
+Now that you have the first chart that shows the data, you can annotate it with text and an emoji. In this section, you'll add some emojis and tooltips to mark specific points of interest.
 
 1. Create a list of annotations.
 
@@ -267,7 +267,7 @@ Now that you have the first chart that shows the data, you can annotate it with 
    )
    ```
 
-   The `dx=-10, dy=0` inside of `.mark_text()` offsets the icons so they are centered at the coordinate in your annotations dataframe. The four columns are passed to the chart through the `.encode()` method. If you want to use the same marker for all points, you can remove `text="marker"` from the `.encode()` method and add the marker to `.mark_text()`. For example, `.mark_text(text="🥳")` would make all the icons be "🥳". For more information about `.mark_text()`, see Altair's [documentation](https://altair-viz.github.io/user_guide/marks.html).
+   The `dx=-10, dy=0` inside of `.mark_text()` offsets the icons so they are centered at the coordinate in your annotations dataframe. The four columns are passed to the chart through the `.encode()` method. If you want to use the same marker for all points, you can remove `text="marker"` from the `.encode()` method and add the marker to `.mark_text()`. For example, `.mark_text(text="🥳")` would make all the icons be "🥳". For more information about `.mark_text()`, see Altair's [documentation](https://altair-viz.github.io/user_guide/marks/index.html).
 
 ### Combine the chart layers
 
