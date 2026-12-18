@@ -7,6 +7,27 @@ hide:
 
 ## Latest Changes
 
+## 0.168.3 (2026-12-17)
+
+### Fixes
+
+* 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations. PR [#16974](https://github.com/fastapi/fastapi/pull/16974) by [@tiangolo](https://github.com/tiangolo).
+
+### Internal
+
+* 🔧 Remove MicroAuth from FastAPI sponsors. PR [#16973](https://github.com/fastapi/fastapi/pull/16973) by [@tiangolo](https://github.com/tiangolo).
+
+## 0.168.2 (2026-12-17)
+
+### Features
+
+* ✨ Include FastAPI Cloud and Pydantic skills when available. PR [#16968](https://github.com/fastapi/fastapi/pull/16968) by [@tiangolo](https://github.com/tiangolo).
+
+### Docs
+
+* 📝 Document how to upgrade an existing app with the FastAPI skill. PR [#16970](https://github.com/fastapi/fastapi/pull/16970) by [@tiangolo](https://github.com/tiangolo).
+* 📝 Update installation and app factory guidance in the FastAPI skill. PR [#16967](https://github.com/fastapi/fastapi/pull/16967) by [@tiangolo](https://github.com/tiangolo).
+
 ### Translations
 
 * 🌐 Update translations for all languages. PR [#16954](https://github.com/fastapi/fastapi/pull/16954) by [@YuriiMotov](https://github.com/YuriiMotov).
