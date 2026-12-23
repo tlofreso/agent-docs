@@ -7,8 +7,26 @@ hide:
 
 ## Latest Changes
 
+### Refactors
+
+* ⚡️ Skip unrelated routers with dynamic path prefixes. PR [#17002](https://github.com/fastapi/fastapi/pull/17002) by [@tiangolo](https://github.com/tiangolo).
+* ⚡️ Use common path prefixes to skip unrelated routers. PR [#17000](https://github.com/fastapi/fastapi/pull/17000) by [@tiangolo](https://github.com/tiangolo).
+* ⚡️ Skip included routers whose prefix cannot match the request path. PR [#16159](https://github.com/fastapi/fastapi/pull/16159) by [@Kludex](https://github.com/Kludex).
+
 ### Internal
 
+* 👷 Add routing benchmarks for dynamic prefixes. PR [#17001](https://github.com/fastapi/fastapi/pull/17001) by [@tiangolo](https://github.com/tiangolo).
+* 👷 Add routing benchmarks. PR [#16999](https://github.com/fastapi/fastapi/pull/16999) by [@tiangolo](https://github.com/tiangolo).
+
+## 0.168.4 (2026-12-21)
+
+### Fixes
+
+* 🐛 Exclude route caches from `repr()` and equality for included routers. PR [#16990](https://github.com/fastapi/fastapi/pull/16990) by [@tiangolo](https://github.com/tiangolo).
+
+### Internal
+
+* ✅ Fix telemetry tests with OpenTelemetry 1.46. PR [#16991](https://github.com/fastapi/fastapi/pull/16991) by [@tiangolo](https://github.com/tiangolo).
 * 🔨 Get rid of `pull_request_target` trigger in GH workflows. PR [#16895](https://github.com/fastapi/fastapi/pull/16895) by [@YuriiMotov](https://github.com/YuriiMotov).
 
 ## 0.168.3 (2026-12-17)
