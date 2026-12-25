@@ -9,12 +9,16 @@ hide:
 
 ### Refactors
 
+* ⚡️ Reuse the selected route in included routers. PR [#17009](https://github.com/fastapi/fastapi/pull/17009) by [@tiangolo](https://github.com/tiangolo).
+* ⚡️ Skip routes whose regex does not match the request path. PR [#17008](https://github.com/fastapi/fastapi/pull/17008) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Skip unrelated routers with dynamic path prefixes. PR [#17002](https://github.com/fastapi/fastapi/pull/17002) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Use common path prefixes to skip unrelated routers. PR [#17000](https://github.com/fastapi/fastapi/pull/17000) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Skip included routers whose prefix cannot match the request path. PR [#16159](https://github.com/fastapi/fastapi/pull/16159) by [@Kludex](https://github.com/Kludex).
 
 ### Internal
 
+* 👷 Expand first-request routing benchmarks and isolate the regex cache. PR [#17010](https://github.com/fastapi/fastapi/pull/17010) by [@tiangolo](https://github.com/tiangolo).
+* 👷 Add CodSpeed Walltime benchmarks on Ryzen runners. PR [#17005](https://github.com/fastapi/fastapi/pull/17005) by [@tiangolo](https://github.com/tiangolo).
 * 👷 Add routing benchmarks for dynamic prefixes. PR [#17001](https://github.com/fastapi/fastapi/pull/17001) by [@tiangolo](https://github.com/tiangolo).
 * 👷 Add routing benchmarks. PR [#16999](https://github.com/fastapi/fastapi/pull/16999) by [@tiangolo](https://github.com/tiangolo).
 
