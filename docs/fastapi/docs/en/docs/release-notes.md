@@ -7,16 +7,37 @@ hide:
 
 ## Latest Changes
 
+## 0.168.5 (2026-12-25)
+
+This release includes significant **performance improvements** for applications with many routes. ⚡
+
+In our local benchmarks with 600 routes, FastAPI handled warm requests **2x to 9x faster** than version 0.168.4, depending on how the routers were organized.
+
+And in some cases, the first request after creating the app was up to **100x faster**. 🚀
+
+These benchmarks use minimal path operation functions. The improvement in your application will depend on how much time it spends routing requests compared to running your own code, accessing databases, etc.
+
+You don't need to change anything in your code to benefit from these improvements.
+
 ### Refactors
 
+* ⚡️ Speed up route cache invalidation for included routers. PR [#17015](https://github.com/fastapi/fastapi/pull/17015) by [@tiangolo](https://github.com/tiangolo).
+* ⚡️ Build included route handlers on demand. PR [#17011](https://github.com/fastapi/fastapi/pull/17011) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Reuse the selected route in included routers. PR [#17009](https://github.com/fastapi/fastapi/pull/17009) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Skip routes whose regex does not match the request path. PR [#17008](https://github.com/fastapi/fastapi/pull/17008) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Skip unrelated routers with dynamic path prefixes. PR [#17002](https://github.com/fastapi/fastapi/pull/17002) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Use common path prefixes to skip unrelated routers. PR [#17000](https://github.com/fastapi/fastapi/pull/17000) by [@tiangolo](https://github.com/tiangolo).
 * ⚡️ Skip included routers whose prefix cannot match the request path. PR [#16159](https://github.com/fastapi/fastapi/pull/16159) by [@Kludex](https://github.com/Kludex).
 
+### Docs
+
+* 📝 Add `rel="sponsored"` to paid links in the docs. PR [#17020](https://github.com/fastapi/fastapi/pull/17020) by [@tiangolo](https://github.com/tiangolo).
+
 ### Internal
 
+* 👷 Run routing benchmarks in CodSpeed memory mode. PR [#17019](https://github.com/fastapi/fastapi/pull/17019) by [@tiangolo](https://github.com/tiangolo).
+* 👷 Exclude allocation time from CodSpeed CPU Simulation. PR [#17017](https://github.com/fastapi/fastapi/pull/17017) by [@tiangolo](https://github.com/tiangolo).
+* 👷 Add routing benchmarks for 404s within matching prefixes. PR [#17016](https://github.com/fastapi/fastapi/pull/17016) by [@tiangolo](https://github.com/tiangolo).
 * 👷 Expand first-request routing benchmarks and isolate the regex cache. PR [#17010](https://github.com/fastapi/fastapi/pull/17010) by [@tiangolo](https://github.com/tiangolo).
 * 👷 Add CodSpeed Walltime benchmarks on Ryzen runners. PR [#17005](https://github.com/fastapi/fastapi/pull/17005) by [@tiangolo](https://github.com/tiangolo).
 * 👷 Add routing benchmarks for dynamic prefixes. PR [#17001](https://github.com/fastapi/fastapi/pull/17001) by [@tiangolo](https://github.com/tiangolo).

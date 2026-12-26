@@ -2,6 +2,12 @@
 
 ## Latest Changes
 
+## 0.0.52 (2026-12-25)
+
+### Fixes
+
+* 🐛 Fix model initialization after an exception in `model_validate()`. PR [#2171](https://github.com/fastapi/sqlmodel/pull/2171) by [@tiangolo](https://github.com/tiangolo).
+
 ### Docs
 
 * 📝 Document how to upgrade an existing app with the SQLModel skill. PR [#2161](https://github.com/fastapi/sqlmodel/pull/2161) by [@tiangolo](https://github.com/tiangolo).

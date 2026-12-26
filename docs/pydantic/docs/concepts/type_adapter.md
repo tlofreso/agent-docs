@@ -45,7 +45,7 @@ print(repr(user_list_adapter.dump_json(user_list)))
 ```
 
 !!! info "`dump_json` returns `bytes`"
-    `TypeAdapter`'s `dump_json` methods returns a `bytes` object, unlike the corresponding method for `BaseModel`, `model_dump_json`, which returns a `str`.
+    `TypeAdapter`'s `dump_json` method returns a `bytes` object, unlike the corresponding method for `BaseModel`, `model_dump_json`, which returns a `str`.
     `bytes` are often the desired end type, and can easily be decoded to a `str` if desired.
 
 !!! note
@@ -99,7 +99,7 @@ structured errors as a model, so tooling that records validation failures in pro
 /// version-added | v2.10
 ///
 
-[`TypeAdapter`][pydantic.type_adapter.TypeAdapter]'s support deferred schema building and manual rebuilds. This is helpful for the case of:
+[`TypeAdapter`][pydantic.type_adapter.TypeAdapter] supports deferred schema building and manual rebuilds. This is helpful for the case of:
 
 * Types with forward references
 * Types for which core schema builds are expensive
